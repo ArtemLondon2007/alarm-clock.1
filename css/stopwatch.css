@@ -1,0 +1,102 @@
+.stopwatch-display {
+  font-size: 4.5rem;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #f0932b;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  font-variant-numeric: tabular-nums;
+}
+
+.stopwatch-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.laps-container {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.laps-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #f0932b;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(240,147,43,0.3);
+}
+
+.laps-header span {
+  flex: 1;
+  text-align: center;
+}
+
+.laps-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: #333;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.lap-item:hover {
+  background: rgba(240,147,43,0.1);
+}
+
+.lap-item:last-child {
+  border-bottom: none;
+}
+
+.lap-number {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  color: #f0932b;
+}
+
+.lap-time, .lap-total {
+  flex: 1;
+  text-align: center;
+}
+
+.stopwatch-display.running {
+  animation: stopwatchPulse 0.8s infinite;
+}
+
+@keyframes stopwatchPulse {
+  0%, 100% { 
+    transform: scale(1); 
+    color: #f0932b;
+  }
+  50% { 
+    transform: scale(1.03); 
+    color: #eb8840;
+  }
+}
+
+.laps-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.laps-list::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+
+.laps-list::-webkit-scrollbar-thumb {
+  background: #f0932b;
+  border-radius: 3px;
+}
